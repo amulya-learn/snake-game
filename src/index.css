@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "VT323", ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: "Press Start 2P", system-ui, sans-serif;
+  --color-cyan: #00FFFF;
+  --color-magenta: #FF00FF;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-cyan antialiased;
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  .font-pixel {
+    font-family: var(--font-pixel);
+  }
+
+  .chromatic-text {
+    text-shadow: 2px 0px 0px #FF00FF, -2px 0px 0px #00FFFF;
+  }
+
+  .chromatic-box {
+    box-shadow: 5px 5px 0px #FF00FF, -5px -5px 0px #00FFFF;
+  }
+
+  .chromatic-border {
+    border: 2px solid #00FFFF;
+    box-shadow: 2px 2px 0 #FF00FF;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3F%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.3'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 150px 150px;
+    mix-blend-mode: overlay;
+  }
+
+  .scanlines {
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0),
+      rgba(255,255,255,0) 50%,
+      rgba(0,0,0,0.2) 50%,
+      rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px;
+  }
+
+  .animate-glitch {
+    animation: glitch-skew 3s infinite linear alternate-reverse;
+  }
+  
+  .animate-tear {
+    animation: screen-tear 5s infinite;
+  }
+}
+
+@keyframes glitch-skew {
+  0% { transform: skewX(0deg); }
+  49% { transform: skewX(0deg); }
+  50% { transform: skewX(20deg) translateX(-10px); }
+  51% { transform: skewX(-20deg) translateX(10px); }
+  52% { transform: skewX(0deg); }
+  100% { transform: skewX(0deg); }
+}
+
+@keyframes screen-tear {
+  0%, 10% { transform: translateX(0); }
+  11% { transform: translateX(-5px); filter: contrast(150%) hue-rotate(90deg); }
+  12% { transform: translateX(5px); filter: contrast(150%) hue-rotate(90deg); }
+  13%, 100% { transform: translateX(0); filter: none; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+  border-left: 2px solid #FF00FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00FFFF;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF00FF;
+}
